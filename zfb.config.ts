@@ -1,7 +1,7 @@
 import { defineConfig } from "zfb/config";
 import { zudoDoc } from "@takazudo/zudo-doc/config";
 
-// zudo-doc v10 single-entry config. `zudoDoc()` shallow-merges these fields over
+// zudo-doc v17 single-entry config. `zudoDoc()` shallow-merges these fields over
 // the package defaults and returns a complete ZfbConfig (framework, Wind,
 // collections, plugins, markdown, package-owned routes are all supplied
 // internally — the host sets only what differs from the defaults). Fields left
@@ -11,17 +11,19 @@ import { zudoDoc } from "@takazudo/zudo-doc/config";
 //     true } — the package default IS dark-default, matching this site's
 //     dark-first brand, so no colorMode override is needed.
 //   - themePack. On a light/dark site, omission resolves to Graphite, the
-//     current default look. create-zudo-doc 10 writes `themePack` only when
-//     the chosen pack differs from that omission (Classic is `themePack:
+//     current default look. create-zudo-doc writes `themePack` only when the
+//     chosen pack differs from that omission (Classic is `themePack:
 //     "classic"`). Do not set the `"default"` alias, and do not list both
 //     `"default"` and `"graphite"` in `themePacks` — that pair fails the build.
 //   - directives (the canonical seven, incl. caution/details), buildDocsSchema,
 //     translations (en/ja/de), colorSchemes (Default Light/Dark) — this site
 //     uses the package defaults verbatim.
 //   - base "/", mermaid true, trailingSlash false, port 4321, packageOwnedRoutes
-//     true, docsDir, defaultLocale "en", tocMin/MaxDepth.
-// ZFB 6 always bundles with Rolldown. Leave ZFB_BUNDLER, ZFB_ROLLDOWN_PROTOTYPE,
-// and ZFB_ESBUILD_BIN unset.
+//     true, docsDir, defaultLocale "en", tocMin/MaxDepth, reserveTocSpace.
+// ZFB 9 always bundles with Rolldown. Leave ZFB_BUNDLER, ZFB_ROLLDOWN_PROTOTYPE,
+// and ZFB_ESBUILD_BIN unset. Adapter preview no longer runs `wrangler dev`:
+// `pnpm preview` packages `.cloudflare/output/v1/` and serves it with Workerd.
+// Production upload still uses wrangler.toml (custom domain, workers.dev).
 export default defineConfig(
   zudoDoc({
     siteName: "zudo-cloudflare-wisdom",
@@ -64,14 +66,16 @@ export default defineConfig(
       docHistory: true,
       viewSourceLink: false,
     },
-    claudeResources: {
-      claudeDir: ".claude",
-    },
+    // 14.0 removed claudeResources. The claude-code preset publishes CLAUDE.md
+    // and .claude/ under /docs/claude/{instructions,commands,skills,agents}/.
+    docSources: [
+      { id: "claude", preset: "claude-code", root: ".claude" },
+    ],
     defaultLocaleOnlyPrefixes: [
-      "/docs/claude-md/",
-      "/docs/claude-skills/",
-      "/docs/claude-agents/",
-      "/docs/claude-commands/",
+      "/docs/claude/instructions/",
+      "/docs/claude/commands/",
+      "/docs/claude/skills/",
+      "/docs/claude/agents/",
     ],
     footer: {
       links: [],

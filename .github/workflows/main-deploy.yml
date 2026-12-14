@@ -60,7 +60,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
-          node-version: 24
+          node-version: 26
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -101,7 +101,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
-          node-version: 24
+          node-version: 26
 
       - name: Install deps (no scripts)
         run: pnpm install --frozen-lockfile --ignore-scripts
@@ -139,7 +139,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
-          node-version: 24
+          node-version: 26
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -178,7 +178,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
-          node-version: 24
+          node-version: 26
           package-manager-cache: false
 
       - name: Download site build artifact
@@ -207,7 +207,8 @@ jobs:
       - name: Deploy to Cloudflare Workers (production)
         # No node_modules in this job (dist-cache restore only) — npx, but
         # pinned to the package.json devDependency version so production
-        # deploys use the wrangler the check:wrangler-pin gate validates.
+        # deploys do not float to latest wrangler. zfb 9 removed the preview
+        # wrangler-version gate; this pin is the upload CLI.
         run: |
           WRANGLER_VERSION=$(node -p "require('./package.json').devDependencies.wrangler")
           npx "wrangler@${WRANGLER_VERSION}" deploy

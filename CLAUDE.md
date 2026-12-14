@@ -7,7 +7,7 @@ Takazudo's Cloudflare dev notes, built with zudo-doc (zfb stack, MDX, zudo-react
 ```bash
 pnpm dev              # Start zfb dev server (port 4321)
 pnpm build            # Build static site via zfb build
-pnpm preview          # Preview built site
+pnpm preview          # Package the build and preview it with Workerd
 pnpm check            # zfb type checking
 pnpm format:md        # Format MDX files
 pnpm b4push           # Pre-push validation (format + typecheck + build)
@@ -16,7 +16,7 @@ pnpm setup:doc-skill  # Generate cloudflare-wisdom skill + symlink all skills
 
 ## Project Layout
 
-zudo-doc 7.x is a thin host shell — all wiring (components, config types,
+zudo-doc 17.x is a thin host shell — all wiring (components, config types,
 utils, routes, chrome) lives inside `@takazudo/zudo-doc`, driven by the single
 `zudoDoc()` config.
 
@@ -39,7 +39,7 @@ zfb.config.ts                # The single config file — zudoDoc({ ... })
 
 **Bilingual rule**: When creating or updating any doc page, ALWAYS update both the English (`docs/`) and Japanese (`docs-ja/`) versions in the same PR. Keep code blocks identical between languages -- only translate surrounding prose. If a Japanese version does not yet exist, create it.
 
-**Exception**: Pages with `generated: true` in frontmatter (e.g., claude-resources auto-generated pages) do not require Japanese translations.
+**Exception**: Pages with `generated: true` in frontmatter (docSources output under `claude/`) do not require Japanese translations.
 
 ## Content Categories
 
@@ -51,12 +51,7 @@ Top-level directories under `src/content/docs/`. Directories with header nav ent
 - `storage/` - KV, D1, R2 bindings and usage patterns
 - `cicd/` - GitHub Actions deploy workflows, preview per PR, IFTTT notifications
 - `recipes/` - Real-world patterns (Astro + Pages, search APIs, auth, multi-site)
-- `claude/` - Claude Code integration docs
-
-Auto-generated directories (no header nav entry, managed by claude-resources integration):
-
-- `claude-md/` - CLAUDE.md file documentation (`noPage: true`)
-- `claude-skills/` - Claude Skills documentation (`noPage: true`)
+- `claude/` - Claude Code docs, generated from `CLAUDE.md` and `.claude/` by the `docSources` `claude-code` preset (`instructions/`, `commands/`, `skills/`, `agents/`)
 
 ## Writing Docs
 

@@ -15,22 +15,9 @@
 # writes the missing JA mirror page), DELETE the entry — the
 # strict gate then surfaces real regressions in the same category.
 #
-# ----- Broken Links in Built HTML (2 entries) ----------------------
+# ----- Broken Links in Built HTML (0 entries) ----------------------
 #
-# The EN docs/claude/index.mdx (generated: true) uses <CategoryNav> which
-# emits nav cards to the first pages of claude-md and claude-skills when
-# rendered under the JA locale. There are no JA claude-md or claude-skills
-# pages (claude-resources generates EN-only pages; generated: true pages are
-# exempt from bilingual mirroring per CLAUDE.md).
-# The JA /docs/claude/ page is served via i18n fallback from the EN page, so
-# the CategoryNav still fires with the JA prefix, linking to specific child
-# pages that have no JA mirror. This is a known structural limitation of
-# the generated/i18n interaction — not a fixable broken link.
-# Both the claude-md and claude-skills first-child links are emitted (the
-# claude-skills card points at this project's cloudflare-wisdom skill page).
-# (Line number bumped 791→800 by the zudo-doc 1.x migration — the 1.x layout
-# emits a slightly taller <head>, shifting the CategoryNav cards down.)
-dist/ja/docs/claude/index.html:800:/ja/docs/claude-md/root
-dist/ja/docs/claude/index.html:800:/ja/docs/claude-skills/cloudflare-wisdom
+# zudo-doc 14 moved Claude pages under /docs/claude/ and the JA index no
+# longer links at the old /ja/docs/claude-md and /ja/docs/claude-skills URLs.
 
 # ----- Absolute Links Bypassing Base Path (0 entries) -------------
