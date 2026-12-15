@@ -23,16 +23,17 @@ import { zudoDoc } from "@takazudo/zudo-doc/config";
 // ZFB 9 always bundles with Rolldown. Leave ZFB_BUNDLER, ZFB_ROLLDOWN_PROTOTYPE,
 // and ZFB_ESBUILD_BIN unset. Adapter preview no longer runs `wrangler dev`:
 // `pnpm preview` packages `.cloudflare/output/v1/` and serves it with Workerd.
-// Production upload still uses wrangler.toml (custom domain, workers.dev).
+// Production and preview deploys read cloudflare.config.ts (`cf deploy` /
+// `cf workers versions create`).
 export default defineConfig(
   zudoDoc({
     siteName: "zudo-cloudflare-wisdom",
     siteDescription: "Takazudo's Cloudflare dev notes for me and AI agents",
     githubUrl: "https://github.com/Takazudo/zudo-cloudflare-wisdom",
     siteUrl: "https://zudo-cloudflare-wisdom.takazudomodular.com",
-    // Deploy target: Cloudflare Workers static assets (wrangler.toml `main`
-    // points at dist/_worker.js). REQUIRED — the default is a pure static build
-    // that emits no _worker.js, which would break `wrangler deploy`.
+    // Deploy target: Cloudflare Workers static assets. REQUIRED — the default
+    // is a pure static build that emits no _worker.js, which would break
+    // `cf deploy`.
     adapter: "@takazudo/zfb-adapter-cloudflare",
     // Home-hero brand mark, rendered as a theme-adaptive CSS mask. REQUIRED —
     // zudo-doc 4.4.0 added this setting with a default of "auto", which renders
