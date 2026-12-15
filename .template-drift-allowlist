@@ -1,5 +1,6 @@
-# Intentional divergences from published create-zudo-doc 7.0.0 templates.
+# Intentional divergences from published create-zudo-doc 17.0.1 templates.
 # Doc history is enabled: both raw route templates receive the generator's
-# DocHistoryBoundary binding. The EN comment also names the current boundary.
+# DocHistoryBoundary binding (createChromeLoader hostBindings). The template
+# comment already names that boundary.
 pages/docs/[[...slug]].tsx
 pages/[locale]/docs/[[...slug]].tsx

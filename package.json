@@ -5,16 +5,17 @@
   "type": "module",
   "packageManager": "pnpm@11.5.2",
   "engines": {
-    "node": ">=24 <25"
+    "node": ">=26.13.1"
   },
   "scripts": {
-    "dev": "run-p dev:zfb dev:history",
+    "dev": "run-p dev:zfb dev:history dev:sources",
     "dev:zfb": "zfb dev",
     "dev:zfb:network": "zfb dev --host 0.0.0.0",
-    "dev:network": "run-p dev:zfb:network dev:history",
+    "dev:network": "run-p dev:zfb:network dev:history dev:sources",
     "dev:history": "doc-history-server --port 4322 --content-dir src/content/docs --locale ja:src/content/docs-ja",
+    "dev:sources": "zudo-doc sources watch",
     "build": "zfb build",
-    "preview": "zfb preview",
+    "preview": "zfb-adapter-cloudflare package --mode preview && zfb preview",
     "check": "zfb check",
     "check:html": "pnpm dlx html-validate \"dist/**/*.html\"",
     "check:code-parity": "node scripts/check-code-parity.mjs",
@@ -35,12 +36,12 @@
     "setup:doc-skill:both": "bash scripts/setup-doc-skill.sh --target both cloudflare-wisdom"
   },
   "dependencies": {
-    "@takazudo/zfb": "4.6.0",
-    "@takazudo/zfb-adapter-cloudflare": "4.6.0",
-    "@takazudo/zfb-md-wasm": "4.6.0",
-    "@takazudo/zfb-runtime": "4.6.0",
-    "@takazudo/zudo-doc": "^7.0.0",
-    "@takazudo/zudo-doc-history-server": "^7.0.0",
+    "@takazudo/zfb": "9.0.3",
+    "@takazudo/zfb-adapter-cloudflare": "9.0.3",
+    "@takazudo/zfb-md-wasm": "9.0.3",
+    "@takazudo/zfb-runtime": "9.0.3",
+    "@takazudo/zudo-doc": "^17.0.1",
+    "@takazudo/zudo-doc-history-server": "^17.0.1",
     "diff": "^8.0.3",
     "katex": "^0.19.0",
     "zod": "^4.3.6"
@@ -49,6 +50,7 @@
     "@types/node": "^24.0.0",
     "lefthook": "^1.11.0",
     "npm-run-all2": "^8.0.4",
+    "cf": "1.1.0",
     "typescript": "^5.9.0",
     "wrangler": "4.85.0"
   }
