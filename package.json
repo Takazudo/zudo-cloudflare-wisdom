@@ -5,7 +5,7 @@
   "type": "module",
   "packageManager": "pnpm@11.5.2",
   "engines": {
-    "node": ">=26.13.1"
+    "node": ">=26.15.0"
   },
   "scripts": {
     "dev": "run-p dev:zfb dev:history dev:sources",
@@ -36,12 +36,12 @@
     "setup:doc-skill:both": "bash scripts/setup-doc-skill.sh --target both cloudflare-wisdom"
   },
   "dependencies": {
-    "@takazudo/zfb": "9.0.3",
-    "@takazudo/zfb-adapter-cloudflare": "9.0.3",
-    "@takazudo/zfb-md-wasm": "9.0.3",
-    "@takazudo/zfb-runtime": "9.0.3",
-    "@takazudo/zudo-doc": "^17.0.1",
-    "@takazudo/zudo-doc-history-server": "^17.0.1",
+    "@takazudo/zfb": "10.0.1",
+    "@takazudo/zfb-adapter-cloudflare": "10.0.1",
+    "@takazudo/zfb-md-wasm": "10.0.1",
+    "@takazudo/zfb-runtime": "10.0.1",
+    "@takazudo/zudo-doc": "^19.1.1",
+    "@takazudo/zudo-doc-history-server": "^19.1.1",
     "diff": "^8.0.3",
     "katex": "^0.19.0",
     "zod": "^4.3.6"
