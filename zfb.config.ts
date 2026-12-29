@@ -59,6 +59,7 @@ export default defineConfig(
     },
     llmsTxt: true,
     cjkFriendly: true,
+    chromeBindingsModule: "./src/chrome-bindings.ts",
     sidebarResizer: true,
     sidebarToggle: true,
     imageEnlarge: true,
